@@ -1,0 +1,49 @@
+{
+  "name": "vibe-audit",
+  "version": "1.0.0",
+  "description": "Zero-dependency CLI and MCP server that audits Next.js, Vite, Supabase, and Stripe repos for RLS leaks, exposed secrets, unverified webhooks, and production blockers in under 2 seconds.",
+  "type": "module",
+  "main": "./src/scanner.mjs",
+  "bin": {
+    "vibe-audit": "./bin/vibe-audit.mjs",
+    "vibe-audit-mcp": "./bin/vibe-audit-mcp.mjs"
+  },
+  "files": [
+    "bin",
+    "src",
+    "assets",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "start": "node bin/vibe-audit.mjs",
+    "mcp": "node bin/vibe-audit-mcp.mjs",
+    "check": "node --check bin/vibe-audit.mjs && node --check bin/vibe-audit-mcp.mjs && node --check src/scanner.mjs && node --check src/formatters.mjs && node --check src/mcp.mjs",
+    "test": "node --test test/*.test.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/adamblansett/vibe-audit.git"
+  },
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "supabase",
+    "rls",
+    "stripe",
+    "lovable",
+    "cursor",
+    "security-scanner",
+    "production-readiness",
+    "cli"
+  ],
+  "author": {
+    "name": "Adam Blansett",
+    "url": "https://adamblansett.com"
+  },
+  "license": "MIT",
+  "homepage": "https://adamblansett.com/tools/app-rescue-estimator/",
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
