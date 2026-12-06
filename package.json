@@ -15,6 +15,7 @@
     "bin",
     "src",
     "assets",
+    "smithery.yaml",
     "README.md",
     "LICENSE"
   ],

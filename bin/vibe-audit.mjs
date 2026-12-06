@@ -8,9 +8,9 @@ const args = process.argv.slice(2);
 if (args.includes("--mcp")) {
   startMcpServer();
 } else if (args.includes("--version") || args.includes("-v")) {
-  console.log("vibe-audit 1.0.0");
+  console.log("vibe-audit 1.1.0");
 } else if (args.includes("--help") || args.includes("-h")) {
-  console.log(`vibe-audit v1.0.0 — Production readiness scanner for AI-built apps
+  console.log(`vibe-audit v1.1.0 — Production readiness scanner for AI-built apps
 
 Usage:
   npx github:adamblansett/vibe-audit [directory] [options]
