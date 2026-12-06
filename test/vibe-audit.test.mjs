@@ -59,6 +59,7 @@ test("detects Supabase RLS bugs, exposed service role, Stripe webhook issues, an
     assert.ok(rules.has("PAY-001"), "expected PAY-001 for unverified Stripe webhook");
     assert.ok(rules.has("REL-001"), "expected REL-001 for empty catch");
     assert.ok(rules.has("REL-002"), "expected REL-002 for un-timeouted server fetch");
+    assert.ok(rules.has("SEC-006") === false);
     assert.ok(rules.has("OPS-001"), "expected OPS-001 for ignoreBuildErrors");
     assert.ok(rules.has("OPS-002"), "expected OPS-002 for non-strict tsconfig");
     assert.ok(rules.has("OPS-003"), "expected OPS-003 for missing tests");
@@ -174,4 +175,30 @@ test("MCP stdio server handles initialize, tools/list, and tools/call", async ()
   assert.equal(sqlRes.findings[0].ruleId, "SUPA-001");
   const recipeRes = JSON.parse(responses[3].result.content[0].text);
   assert.equal(recipeRes.ruleId, "SUPA-001");
+});
+
+test("detects SEC-006 SSRF fetch and AUTH-001 unauthenticated mutating Route Handlers", () => {
+  const dir = makeTempProject({
+    ".gitignore": "node_modules\n.env\n",
+    ".env.example": "DATABASE_URL=\n",
+    "tsconfig.json": `{ "compilerOptions": { "strict": true } }`,
+    ".github/workflows/ci.yml": "name: CI\non: [push]\n",
+    "test/sample.test.ts": `import assert from "node:assert"; assert.ok(true);`,
+    "src/app/api/proxy/route.ts": `
+      export async function POST(req) {
+        const body = await req.json();
+        const res = await fetch(body.targetUrl, { signal: AbortSignal.timeout(5000) });
+        return Response.json({ status: res.status });
+      }
+    `,
+  });
+
+  try {
+    const report = scanRepository(dir);
+    const rules = new Set(report.findings.map((f) => f.ruleId));
+    assert.ok(rules.has("SEC-006"), "expected SEC-006 for unvalidated user URL fetch");
+    assert.ok(rules.has("AUTH-001"), "expected AUTH-001 for unauthenticated POST route");
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
 });

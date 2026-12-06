@@ -1,6 +1,6 @@
 {
   "name": "@adamblansett/vibe-audit",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "publishConfig": {
     "access": "public"
   },
@@ -8,8 +8,8 @@
   "type": "module",
   "main": "./src/scanner.mjs",
   "bin": {
-    "vibe-audit": "./bin/vibe-audit.mjs",
-    "vibe-audit-mcp": "./bin/vibe-audit-mcp.mjs"
+    "vibe-audit": "bin/vibe-audit.mjs",
+    "vibe-audit-mcp": "bin/vibe-audit-mcp.mjs"
   },
   "files": [
     "bin",

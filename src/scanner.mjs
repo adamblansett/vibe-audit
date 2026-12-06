@@ -90,6 +90,16 @@ export const FIX_RECIPES = {
     fix: "Replace `exec(\`...${input}...\`)` with `execFile(cmd, [arg1, arg2])` or `spawn` with an argument array.",
     reference: "https://adamblansett.com/audit/",
   },
+  "SEC-006": {
+    title: "Validate outbound fetch() URLs against an explicit host allowlist (SSRF)",
+    fix: "Parse user-supplied URLs with `new URL(...)`, reject private/loopback/link-local hosts, and enforce an explicit HTTPS hostname allowlist before calling `fetch()`.",
+    reference: "https://adamblansett.com/audit/",
+  },
+  "AUTH-001": {
+    title: "Enforce authentication and authorization in mutating Route Handlers",
+    fix: "Call your session/auth verifier (`getServerSession`, `auth()`, `supabase.auth.getUser()`, or verified HMAC/API key check) at the top of every `POST`/`PUT`/`PATCH`/`DELETE` handler and return `401`/`403` before mutating state.",
+    reference: "https://adamblansett.com/rescue/",
+  },
   "PAY-001": {
     title: "Verify Stripe webhook HMAC signatures on raw request bytes",
     fix: "Read raw text/buffer (`await req.text()` / `express.raw`) and call `stripe.webhooks.constructEvent(rawBody, sig, webhookSecret)` + deduplicate `event.id`.",
@@ -383,6 +393,50 @@ function scanSourceContent(relPath, content) {
     );
   }
 
+  // SEC-006: server-side fetch() using unvalidated request/user URL
+  if (isServerCode) {
+    const ssrfRegex =
+      /\bfetch\s*\(\s*(?:`[^`]*\$\{[^}]*(?:url|target|endpoint|href|redirect|callback|req\.|body\.|params\.|searchParams)[^}]*\}[^`]*`|(?:url|targetUrl|endpointUrl|req\.[^\s,)]+|body\.[^\s,)]+|params\.[^\s,)]+))/gi;
+    while ((m = ssrfRegex.exec(content)) !== null) {
+      if (!/ALLOWED_HOSTS|allowlist|isAllowedUrl|assertSafeUrl/i.test(content)) {
+        findings.push(
+          makeFinding(
+            "SEC-006",
+            "HIGH",
+            "Security",
+            relPath,
+            getLineNumber(content, m.index),
+            "Potential SSRF: server-side `fetch()` passes request-derived URL without host allowlist validation.",
+            m[0].slice(0, 80)
+          )
+        );
+      }
+    }
+  }
+
+  // AUTH-001: mutating Next.js App Router route handler missing auth/session/webhook verification
+  if (
+    /(?:^|\/)app\/api\/.+\/route\.[jt]sx?$/i.test(relPath) &&
+    !/\/(?:health|ready|live|auth|login|signup|register)\//i.test(relPath) &&
+    /export\s+(?:async\s+)?function\s+(POST|PUT|PATCH|DELETE)\b/.test(content) &&
+    !/constructEvent|getServerSession|supabase\.auth\.getUser|\bauth\s*\(|verifySession|requireAuth|authenticate|x-api-key|authorization|cookies\s*\(|getSession/i.test(
+      content
+    )
+  ) {
+    const idx = content.search(/export\s+(?:async\s+)?function\s+(POST|PUT|PATCH|DELETE)\b/);
+    findings.push(
+      makeFinding(
+        "AUTH-001",
+        "HIGH",
+        "Security",
+        relPath,
+        getLineNumber(content, Math.max(0, idx)),
+        "Mutating Next.js Route Handler has no visible session, auth, or webhook signature check.",
+        "Missing auth guard in mutating route handler"
+      )
+    );
+  }
+
   // PAY-001: Stripe webhook handler missing constructEvent
   if (
     (/stripe/i.test(content) || /stripe/i.test(relPath)) &&
@@ -656,7 +710,7 @@ export function scanRepository(targetDir = ".") {
   const scoring = computeScores(findings);
   return {
     tool: "vibe-audit",
-    version: "1.0.0",
+    version: "1.1.0",
     directory: rootDir,
     filesScanned: files.length,
     ...scoring,

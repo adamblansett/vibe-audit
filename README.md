@@ -2,7 +2,7 @@
 
 # vibe-audit
 
-**Zero-dependency CLI and MCP server that audits Next.js, Vite, Supabase, and Stripe repos for RLS leaks, exposed secrets, unverified webhooks, and production blockers in `< 2` seconds.**
+**Zero-dependency CLI and MCP server that audits Next.js, Vite, Supabase, and Stripe repos for RLS leaks, exposed secrets, unverified webhooks, SSRF/auth gaps, and production blockers in `< 2` seconds.**
 
 Built for **Lovable**, **Cursor**, **Bolt.new**, **Replit**, and **v0** codebases before you launch or connect real customer billing.
 
@@ -67,12 +67,12 @@ Zero runtime dependencies means your coding agent starts it cleanly over `stdio`
 
 ---
 
-## Checks (18 Deterministic Rules)
+## Checks (20 Deterministic Rules)
 
 | Category | Rule IDs | What It Catches |
 | :--- | :--- | :--- |
 | **Supabase & Postgres** | `SUPA-001` – `SUPA-004` | Tables without `ENABLE ROW LEVEL SECURITY`, `USING (true)` policies, `INSERT`/`UPDATE` missing `WITH CHECK`, client-exposed `SERVICE_ROLE_KEY` |
-| **Security & Secrets** | `SEC-001` – `SEC-005` | Live API keys (`sk_live_`, `sk-ant-`, `sk-proj-`, `ghp_`, `AKIA`), uncommitted `.env` secrets, CORS `*` + `credentials: true`, unsanitized `dangerouslySetInnerHTML`, shell-interpolated `exec()` |
+| **Security & Auth** | `SEC-001` – `SEC-006`, `AUTH-001` | Live API keys, uncommitted `.env` secrets, CORS `*` + `credentials: true`, unsanitized `dangerouslySetInnerHTML`, interpolated `exec()`, server `fetch()` SSRF, unauthenticated mutating Route Handlers |
 | **Stripe & Payments** | `PAY-001` – `PAY-002` | Webhooks missing `stripe.webhooks.constructEvent()`, `/success` redirect DB writes without webhook verification |
 | **Reliability & Ops** | `REL-001` – `OPS-005` | Empty `catch {}` blocks, backend `fetch()` missing timeouts, Next.js `ignoreBuildErrors: true`, missing `strict: true`, missing tests/CI/`.env.example` |
 
