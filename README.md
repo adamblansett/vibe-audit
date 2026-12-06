@@ -80,6 +80,7 @@ Zero runtime dependencies means your coding agent starts it cleanly over `stdio`
 
 ## Companion Tools & Production Rescue
 
+- **Deep Static/Config CLI:** [`adamblansett/ai-app-production-auditor`](https://github.com/adamblansett/ai-app-production-auditor) — TypeScript AST & config auditor (`URL001`, `ENV001`, `CFG005` Docker/CORS, `AI001`–`AI003`) that pairs with `vibe-audit`'s fast zero-dep MCP + Supabase RLS / Stripe checks.
 - **Agent Guardrail Skills:** [`adamblansett/production-skills`](https://github.com/adamblansett/production-skills) (`npx skills add adamblansett/production-skills`)
 - **App Rescue Cost & Risk Estimator:** [adamblansett.com/tools/app-rescue-estimator](https://adamblansett.com/tools/app-rescue-estimator/)
 - **Need a senior engineer to stabilize your MVP?** [48-Hour Codebase Audit ($2,500)](https://adamblansett.com/audit/) · [AI-Built App Rescue](https://adamblansett.com/rescue/)
