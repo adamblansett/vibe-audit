@@ -1,6 +1,6 @@
 {
   "name": "@adamblansett/vibe-audit",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "mcpName": "io.github.adamblansett/vibe-audit",
   "publishConfig": {
     "access": "public"
