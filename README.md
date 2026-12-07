@@ -2,6 +2,10 @@
 
 # vibe-audit
 
+[![npm version](https://img.shields.io/npm/v/@adamblansett/vibe-audit.svg)](https://www.npmjs.com/package/@adamblansett/vibe-audit)
+[![MCP Registry](https://img.shields.io/badge/MCP%20Registry-active-brightgreen)](https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.adamblansett/vibe-audit)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
 **Zero-dependency CLI and MCP server that audits Next.js, Vite, Supabase, and Stripe repos for RLS leaks, exposed secrets, unverified webhooks, SSRF/auth gaps, and production blockers in `< 2` seconds.**
 
 Built for **Lovable**, **Cursor**, **Bolt.new**, **Replit**, and **v0** codebases before you launch or connect real customer billing.
@@ -83,6 +87,12 @@ Zero runtime dependencies means your coding agent starts it cleanly over `stdio`
 - **Deep Static/Config CLI:** [`adamblansett/ai-app-production-auditor`](https://github.com/adamblansett/ai-app-production-auditor) — TypeScript AST & config auditor (`URL001`, `ENV001`, `CFG005` Docker/CORS, `AI001`–`AI003`) that pairs with `vibe-audit`'s fast zero-dep MCP + Supabase RLS / Stripe checks.
 - **Agent Guardrail Skills:** [`adamblansett/production-skills`](https://github.com/adamblansett/production-skills) (`npx skills add adamblansett/production-skills`)
 - **App Rescue Cost & Risk Estimator:** [adamblansett.com/tools/app-rescue-estimator](https://adamblansett.com/tools/app-rescue-estimator/)
-- **Need a senior engineer to stabilize your MVP?** [48-Hour Codebase Audit ($2,500)](https://adamblansett.com/audit/) · [AI-Built App Rescue](https://adamblansett.com/rescue/)
+
+## Need a Full 48-Hour Production Readiness Audit?
+
+Pair `vibe-audit`'s automated static scan with an exhaustive, human-led architecture, database, auth, and payment stabilization review:
+
+- **Self-Serve Audit Portal:** [https://audit.adamblansett.com/](https://audit.adamblansett.com/)
+- **Fixed-Fee Architecture & Security Stabilization:** [48-Hour Codebase Audit](https://adamblansett.com/audit/) · [AI-Built App Rescue](https://adamblansett.com/rescue/)
 
 MIT © 2026 [Adam Blansett](https://adamblansett.com)
