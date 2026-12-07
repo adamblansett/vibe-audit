@@ -27,6 +27,7 @@ jobs:
         run: |
           node -e '
             const fs = require("node:fs");
+            const out = process.argv[1];
             const pkg = JSON.parse(fs.readFileSync("package.json", "utf8"));
             const srv = JSON.parse(fs.readFileSync("server.json", "utf8"));
             if (!pkg.name || !pkg.version || !pkg.mcpName) {
@@ -38,12 +39,11 @@ jobs:
             if (srv.name !== pkg.mcpName) {
               throw new Error(`server.json name (${srv.name}) !== package.json mcpName (${pkg.mcpName})`);
             }
-            const out = process.env.GITHUB_OUTPUT;
             fs.appendFileSync(out, `pkg_name=${pkg.name}\n`);
             fs.appendFileSync(out, `pkg_version=${pkg.version}\n`);
             fs.appendFileSync(out, `srv_name=${srv.name}\n`);
             fs.appendFileSync(out, `srv_version=${srv.version}\n`);
-          '
+          ' "$GITHUB_OUTPUT"
 
       - name: Check if version is already published in Official MCP Registry
         id: registry_check
@@ -51,7 +51,7 @@ jobs:
           SRV_NAME: ${{ steps.meta.outputs.srv_name }}
           SRV_VERSION: ${{ steps.meta.outputs.srv_version }}
         run: |
-          ENCODED_NAME=$(node -e "process.stdout.write(encodeURIComponent(process.env.SRV_NAME))")
+          ENCODED_NAME=$(node -e "process.stdout.write(encodeURIComponent(process.argv[1]))" "$SRV_NAME")
           URL="https://registry.modelcontextprotocol.io/v0.1/servers/${ENCODED_NAME}/versions/${SRV_VERSION}"
           STATUS=$(curl -s -o /dev/null -w "%{http_code}" "$URL" || true)
           if [ "$STATUS" = "200" ]; then
