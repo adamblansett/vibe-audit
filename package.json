@@ -1,6 +1,7 @@
 {
   "name": "@adamblansett/vibe-audit",
   "version": "1.1.0",
+  "mcpName": "io.github.adamblansett/vibe-audit",
   "publishConfig": {
     "access": "public"
   },
@@ -16,6 +17,7 @@
     "src",
     "assets",
     "smithery.yaml",
+    "server.json",
     "README.md",
     "LICENSE"
   ],
