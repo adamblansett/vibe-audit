@@ -10,6 +10,9 @@
 
 Built for **Lovable**, **Cursor**, **Bolt.new**, **Replit**, and **v0** codebases before you launch or connect real customer billing.
 
+> **Important Security Audit Disclaimer (Not a Security or Compliance Certification):**
+> `vibe-audit` is an automated static-analysis CLI and MCP server provided **"as is"**, without warranty of any kind, under the MIT License. Scans for RLS leaks, secrets, and webhook checks **do not guarantee complete vulnerability detection, regulatory compliance, or production readiness**; independently validate findings and fixes before production deployment.
+
 ---
 
 ## Run in 3 Seconds (Zero Install, Zero API Keys)
